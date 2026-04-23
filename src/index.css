@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    background-color: #020817;
+    color: #e2e8f0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0a0f1e; }
+  ::-webkit-scrollbar-thumb { background: #00d4ff44; border-radius: 2px; }
+}
+
+@layer utilities {
+  .holo-glow {
+    box-shadow: 0 0 20px #00d4ff33, 0 0 40px #00d4ff11, inset 0 0 20px #00d4ff08;
+  }
+  .holo-glow-strong {
+    box-shadow: 0 0 30px #00d4ff66, 0 0 60px #00d4ff22;
+  }
+  .holo-border {
+    border: 1px solid #00d4ff33;
+  }
+  .holo-text {
+    color: #00d4ff;
+    text-shadow: 0 0 10px #00d4ff88;
+  }
+  .glass {
+    background: rgba(0, 212, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 212, 255, 0.15);
+  }
+  .glass-dark {
+    background: rgba(2, 8, 23, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 212, 255, 0.1);
+  }
+  .scan-line {
+    background: linear-gradient(transparent 50%, rgba(0, 212, 255, 0.03) 50%);
+    background-size: 100% 4px;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px #00d4ff33; }
+  50% { box-shadow: 0 0 40px #00d4ff66, 0 0 80px #00d4ff22; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes rotate-slow {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+@keyframes scan {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.8; }
+  94% { opacity: 1; }
+  96% { opacity: 0.9; }
+  97% { opacity: 1; }
+}
+@keyframes grid-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 40px 40px; }
+}
+
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-rotate-slow { animation: rotate-slow 8s linear infinite; }
+.animate-flicker { animation: flicker 5s infinite; }
+.animate-grid-move { animation: grid-move 4s linear infinite; }
